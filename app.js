@@ -40,7 +40,7 @@ app.post("/add-vehicle", async (req, res) => {
     res.json({ "status": "success" });
 })
 
-app.get("/view-all", async (req, res) => {
+app.post("/view-all", async (req, res) => {
     const Vehicles = await Vehicle.find()
     res.json(Vehicles);
 })

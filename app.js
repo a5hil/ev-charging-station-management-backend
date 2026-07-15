@@ -34,3 +34,12 @@ const Vehicle = mongoose.model("Vehicle", new mongoose.Schema(
 
     }
 ))
+
+app.post("/add-vehicle", async (req, res) => {
+    await Vehicle.create(req.body);
+    res.json({ "status": "success" });
+})
+
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+})

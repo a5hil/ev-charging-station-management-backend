@@ -40,6 +40,11 @@ app.post("/add-vehicle", async (req, res) => {
     res.json({ "status": "success" });
 })
 
+app.get("/view-all", async (req, res) => {
+    const Vehicles = await Vehicle.find()
+    res.json(Vehicles);
+})
+
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
 })
